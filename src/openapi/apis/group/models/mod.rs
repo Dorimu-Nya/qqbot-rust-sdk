@@ -1,0 +1,11 @@
+pub mod batch_remove_members_request;
+pub mod batch_remove_members_response;
+pub mod group_member;
+pub mod group_members_query;
+pub mod group_members_response;
+pub mod member_blacklist_op;
+pub mod member_blacklist_operate_response;
+pub mod member_blacklist_query;
+pub mod member_blacklist_request;
+pub mod member_blacklist_response;
+pub mod member_blacklist_user;
