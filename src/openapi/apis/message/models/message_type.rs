@@ -7,5 +7,9 @@ pub enum MessageType {
     Markdown = 2,
     Ark = 3,
     Embed = 4,
+    /// 输入中状态
+    InputNotify = 6,
     Media = 7,
+    /// 图文卡片消息
+    Card = 8,
 }
