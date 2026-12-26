@@ -1,6 +1,4 @@
-use std::sync::Arc;
-
-use super::super::super::api_request::ApiRequest;
+use super::super::super::api::QQApiClient;
 use super::GuildApis;
 
 mod delete_role;
@@ -12,14 +10,14 @@ mod patch_role;
 mod post_role;
 mod roles;
 
-pub struct RolesApi {
-    pub(crate) request: Arc<dyn ApiRequest>,
+pub struct RolesApi<C> {
+    pub(crate) client: QQApiClient<C>,
 }
 
-impl GuildApis {
-    pub fn roles(&self) -> RolesApi {
+impl<C> GuildApis<C> {
+    pub fn roles(&self) -> RolesApi<C> {
         RolesApi {
-            request: Arc::clone(&self.request),
+            client: self.client.clone(),
         }
     }
 }

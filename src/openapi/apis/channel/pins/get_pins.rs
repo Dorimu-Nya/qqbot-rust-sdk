@@ -1,18 +1,17 @@
 use http::Method;
 
-use super::super::super::super::api_request::{ApiRequestError, ApiRequestExt};
-use super::super::super::super::models::err_resp::ErrResp;
+use super::super::super::super::api::{ApiRequestError, HttpClient};
 use super::models::pins_message::PinsMessage;
 use super::PinsApi;
 
-impl PinsApi {
+impl<C: HttpClient> PinsApi<C> {
     pub async fn get_pins(
         &self,
         channel_id: &str,
-    ) -> Result<PinsMessage, ApiRequestError<ErrResp>> {
+    ) -> Result<PinsMessage, ApiRequestError> {
         let path = format!("channels/{channel_id}/pins");
-        self.request
-            .request::<serde_json::Value, PinsMessage, ErrResp>(&path, Method::GET, None, None)
+        self.client
+            .request::<serde_json::Value, PinsMessage>(&path, Method::GET, None, None)
             .await
     }
 }

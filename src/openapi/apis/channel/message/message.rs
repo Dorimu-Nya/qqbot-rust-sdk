@@ -1,19 +1,18 @@
 use http::Method;
 
-use super::super::super::super::api_request::{ApiRequestError, ApiRequestExt};
-use super::super::super::super::models::err_resp::ErrResp;
+use super::super::super::super::api::{ApiRequestError, HttpClient};
 use super::models::message::Message;
 use super::MessageApi;
 
-impl MessageApi {
+impl<C: HttpClient> MessageApi<C> {
     pub async fn message(
         &self,
         channel_id: &str,
         message_id: &str,
-    ) -> Result<Message, ApiRequestError<ErrResp>> {
+    ) -> Result<Message, ApiRequestError> {
         let path = format!("channels/{channel_id}/messages/{message_id}");
-        self.request
-            .request::<serde_json::Value, Message, ErrResp>(&path, Method::GET, None, None)
+        self.client
+            .request::<serde_json::Value, Message>(&path, Method::GET, None, None)
             .await
     }
 }

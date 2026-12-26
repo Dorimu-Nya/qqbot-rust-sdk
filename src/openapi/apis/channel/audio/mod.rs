@@ -1,6 +1,4 @@
-use std::sync::Arc;
-
-use super::super::super::api_request::ApiRequest;
+use super::super::super::api::QQApiClient;
 use super::ChannelApis;
 
 mod delete_mic;
@@ -8,14 +6,14 @@ mod list_voice_channel_members;
 pub mod post_audio;
 mod put_mic;
 
-pub struct AudioApi {
-    pub(crate) request: Arc<dyn ApiRequest>,
+pub struct AudioApi<C> {
+    pub(crate) client: QQApiClient<C>,
 }
 
-impl ChannelApis {
-    pub fn audio(&self) -> AudioApi {
+impl<C> ChannelApis<C> {
+    pub fn audio(&self) -> AudioApi<C> {
         AudioApi {
-            request: Arc::clone(&self.request),
+            client: self.client.clone(),
         }
     }
 }

@@ -1,19 +1,18 @@
 use http::Method;
 
-use super::super::super::super::api_request::{ApiRequestError, ApiRequestExt};
-use super::super::super::super::models::err_resp::ErrResp;
+use super::super::super::super::api::{ApiRequestError, HttpClient};
 use super::models::announces::Announces;
 use super::models::create_announces_request::CreateAnnouncesRequest;
 use super::AnnouncesApi;
 
-impl AnnouncesApi {
+impl<C: HttpClient> AnnouncesApi<C> {
     pub async fn create_channel_announces(
         &self,
         channel_id: &str,
         body: &CreateAnnouncesRequest,
-    ) -> Result<Announces, ApiRequestError<ErrResp>> {
+    ) -> Result<Announces, ApiRequestError> {
         let path = format!("channels/{channel_id}/announces");
-        self.request
+        self.client
             .request(&path, Method::POST, None, Some(body))
             .await
     }

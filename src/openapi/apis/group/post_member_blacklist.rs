@@ -1,11 +1,10 @@
 use http::Method;
 use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 
-use super::super::super::api_request::{ApiRequestError, ApiRequestExt};
-use super::super::super::models::err_resp::ErrResp;
+use super::super::super::api::{ApiRequestError, HttpClient};
 use super::GroupApis;
 
-impl GroupApis {
+impl<C: HttpClient> GroupApis<C> {
     /// 群黑名单操作
     ///
     /// 只有在目标用户不在群中时才能加入群黑名单。
@@ -21,16 +20,15 @@ impl GroupApis {
         body: &super::models::member_blacklist_request::MemberBlacklistRequest,
     ) -> Result<
         super::models::member_blacklist_operate_response::MemberBlacklistOperateResponse,
-        ApiRequestError<ErrResp>,
+        ApiRequestError,
     > {
         let group_openid = utf8_percent_encode(group_openid, NON_ALPHANUMERIC);
         let path = format!("v2/groups/{group_openid}/member_blacklist");
 
-        self.request
+        self.client
             .request::<
                 _,
                 super::models::member_blacklist_operate_response::MemberBlacklistOperateResponse,
-                ErrResp,
             >(&path, Method::POST, None, Some(body))
             .await
     }

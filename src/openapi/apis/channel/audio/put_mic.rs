@@ -1,17 +1,16 @@
 use http::Method;
 
-use super::super::super::super::api_request::{ApiRequestError, ApiRequestExt};
-use super::super::super::super::models::err_resp::ErrResp;
+use super::super::super::super::api::{ApiRequestError, HttpClient};
 use super::AudioApi;
 
-impl AudioApi {
+impl<C: HttpClient> AudioApi<C> {
     pub async fn put_mic(
         &self,
         channel_id: &str,
-    ) -> Result<serde_json::Value, ApiRequestError<ErrResp>> {
+    ) -> Result<serde_json::Value, ApiRequestError> {
         let path = format!("channels/{channel_id}/mic");
-        self.request
-            .request::<serde_json::Value, serde_json::Value, ErrResp>(
+        self.client
+            .request::<serde_json::Value, serde_json::Value>(
                 &path,
                 Method::PUT,
                 None,

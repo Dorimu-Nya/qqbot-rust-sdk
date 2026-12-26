@@ -1,6 +1,4 @@
-use std::sync::Arc;
-
-use super::super::super::api_request::ApiRequest;
+use super::super::super::api::QQApiClient;
 use super::ChannelApis;
 
 mod message;
@@ -9,14 +7,14 @@ mod patch_message;
 mod post_message;
 mod retract_message;
 
-pub struct MessageApi {
-    pub(crate) request: Arc<dyn ApiRequest>,
+pub struct MessageApi<C> {
+    pub(crate) client: QQApiClient<C>,
 }
 
-impl ChannelApis {
-    pub fn message(&self) -> MessageApi {
+impl<C> ChannelApis<C> {
+    pub fn message(&self) -> MessageApi<C> {
         MessageApi {
-            request: Arc::clone(&self.request),
+            client: self.client.clone(),
         }
     }
 }

@@ -2,8 +2,7 @@ use http::Method;
 use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 
-use super::super::super::api_request::{ApiRequestError, ApiRequestExt};
-use super::super::super::models::err_resp::ErrResp;
+use super::super::super::api::{ApiRequestError, HttpClient};
 use super::InteractionApis;
 
 #[derive(Debug, Clone, Copy, Serialize_repr, Deserialize_repr)]
@@ -22,15 +21,15 @@ pub struct PutInteractionRequest {
     pub code: InteractionAckCode,
 }
 
-impl InteractionApis {
+impl<C: HttpClient> InteractionApis<C> {
     pub async fn put_interaction(
         &self,
         interaction_id: &str,
         body: &PutInteractionRequest,
-    ) -> Result<serde_json::Value, ApiRequestError<ErrResp>> {
+    ) -> Result<serde_json::Value, ApiRequestError> {
         let path = format!("interactions/{interaction_id}");
 
-        self.request
+        self.client
             .request(&path, Method::PUT, None, Some(body))
             .await
     }

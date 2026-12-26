@@ -1,6 +1,4 @@
-use std::sync::Arc;
-
-use super::super::super::api_request::ApiRequest;
+use super::super::super::api::QQApiClient;
 use super::GuildApis;
 
 mod clean_channel_announces;
@@ -11,14 +9,14 @@ mod delete_channel_announces;
 mod delete_guild_announces;
 pub mod models;
 
-pub struct AnnouncesApi {
-    pub(crate) request: Arc<dyn ApiRequest>,
+pub struct AnnouncesApi<C> {
+    pub(crate) client: QQApiClient<C>,
 }
 
-impl GuildApis {
-    pub fn announces(&self) -> AnnouncesApi {
+impl<C> GuildApis<C> {
+    pub fn announces(&self) -> AnnouncesApi<C> {
         AnnouncesApi {
-            request: Arc::clone(&self.request),
+            client: self.client.clone(),
         }
     }
 }

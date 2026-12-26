@@ -1,11 +1,10 @@
 use http::Method;
 use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 
-use super::super::super::api_request::{ApiRequestError, ApiRequestExt};
-use super::super::super::models::err_resp::ErrResp;
+use super::super::super::api::{ApiRequestError, HttpClient};
 use super::GroupApis;
 
-impl GroupApis {
+impl<C: HttpClient> GroupApis<C> {
     /// 群黑名单查询
     ///
     /// 查询群黑名单列表，支持分页。
@@ -21,7 +20,7 @@ impl GroupApis {
         query: Option<&super::models::member_blacklist_query::MemberBlacklistQuery>,
     ) -> Result<
         super::models::member_blacklist_response::MemberBlacklistResponse,
-        ApiRequestError<ErrResp>,
+        ApiRequestError,
     > {
         let group_openid = utf8_percent_encode(group_openid, NON_ALPHANUMERIC);
         let path = format!("v2/groups/{group_openid}/member_blacklist");
@@ -35,11 +34,10 @@ impl GroupApis {
             }
         }
 
-        self.request
+        self.client
             .request::<
                 serde_json::Value,
                 super::models::member_blacklist_response::MemberBlacklistResponse,
-                ErrResp,
             >(
                 &path,
                 Method::GET,

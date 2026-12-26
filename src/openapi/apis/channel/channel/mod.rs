@@ -1,6 +1,4 @@
-use std::sync::Arc;
-
-use super::super::super::api_request::ApiRequest;
+use super::super::super::api::QQApiClient;
 use super::ChannelApis;
 
 mod channel;
@@ -9,14 +7,14 @@ pub mod models;
 mod online_nums;
 mod patch_channel;
 
-pub struct ChannelApi {
-    pub(crate) request: Arc<dyn ApiRequest>,
+pub struct ChannelApi<C> {
+    pub(crate) client: QQApiClient<C>,
 }
 
-impl ChannelApis {
-    pub fn channel(&self) -> ChannelApi {
+impl<C> ChannelApis<C> {
+    pub fn channel(&self) -> ChannelApi<C> {
         ChannelApi {
-            request: Arc::clone(&self.request),
+            client: self.client.clone(),
         }
     }
 }

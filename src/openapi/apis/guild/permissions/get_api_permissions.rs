@@ -1,18 +1,17 @@
 use http::Method;
 
-use super::super::super::super::api_request::{ApiRequestError, ApiRequestExt};
-use super::super::super::super::models::err_resp::ErrResp;
+use super::super::super::super::api::{ApiRequestError, HttpClient};
 use super::models::api_permissions_response::ApiPermissionsResponse;
 use super::PermissionsApi;
 
-impl PermissionsApi {
+impl<C: HttpClient> PermissionsApi<C> {
     pub async fn get_api_permissions(
         &self,
         guild_id: &str,
-    ) -> Result<ApiPermissionsResponse, ApiRequestError<ErrResp>> {
+    ) -> Result<ApiPermissionsResponse, ApiRequestError> {
         let path = format!("guilds/{guild_id}/api_permission");
-        self.request
-            .request::<serde_json::Value, ApiPermissionsResponse, ErrResp>(
+        self.client
+            .request::<serde_json::Value, ApiPermissionsResponse>(
                 &path,
                 Method::GET,
                 None,

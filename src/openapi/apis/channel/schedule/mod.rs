@@ -1,6 +1,4 @@
-use std::sync::Arc;
-
-use super::super::super::api_request::ApiRequest;
+use super::super::super::api::QQApiClient;
 use super::ChannelApis;
 
 mod create_schedule;
@@ -10,14 +8,14 @@ mod list_schedules;
 pub mod models;
 mod modify_schedule;
 
-pub struct ScheduleApi {
-    pub(crate) request: Arc<dyn ApiRequest>,
+pub struct ScheduleApi<C> {
+    pub(crate) client: QQApiClient<C>,
 }
 
-impl ChannelApis {
-    pub fn schedule(&self) -> ScheduleApi {
+impl<C> ChannelApis<C> {
+    pub fn schedule(&self) -> ScheduleApi<C> {
         ScheduleApi {
-            request: Arc::clone(&self.request),
+            client: self.client.clone(),
         }
     }
 }

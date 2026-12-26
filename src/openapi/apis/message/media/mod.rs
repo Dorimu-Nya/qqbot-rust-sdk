@@ -1,20 +1,18 @@
-use std::sync::Arc;
-
-use super::super::super::api_request::ApiRequest;
+use super::super::super::api::QQApiClient;
 use super::MessageApis;
 
 pub mod models;
 mod upload_c2c_media;
 mod upload_group_media;
 
-pub struct MediaApi {
-    pub(crate) request: Arc<dyn ApiRequest>,
+pub struct MediaApi<C> {
+    pub(crate) client: QQApiClient<C>,
 }
 
-impl MessageApis {
-    pub fn media(&self) -> MediaApi {
+impl<C> MessageApis<C> {
+    pub fn media(&self) -> MediaApi<C> {
         MediaApi {
-            request: Arc::clone(&self.request),
+            client: self.client.clone(),
         }
     }
 }

@@ -1,7 +1,4 @@
-use std::sync::Arc;
-
 use super::super::api::QQApiClient;
-use super::super::api_request::ApiRequest;
 
 pub mod audio;
 pub mod channel;
@@ -12,14 +9,14 @@ pub mod reaction;
 pub mod schedule;
 pub mod thread;
 
-pub struct ChannelApis {
-    pub(crate) request: Arc<dyn ApiRequest>,
+pub struct ChannelApis<C> {
+    pub(crate) client: QQApiClient<C>,
 }
 
-impl QQApiClient {
-    pub fn channel(&self) -> ChannelApis {
+impl<C> QQApiClient<C> {
+    pub fn channel(&self) -> ChannelApis<C> {
         ChannelApis {
-            request: Arc::clone(&self.request),
+            client: self.clone(),
         }
     }
 }

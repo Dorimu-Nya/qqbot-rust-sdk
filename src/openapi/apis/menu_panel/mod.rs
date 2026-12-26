@@ -1,19 +1,16 @@
-use std::sync::Arc;
-
 use super::super::api::QQApiClient;
-use super::super::api_request::ApiRequest;
 
 pub mod menu;
 pub mod panel;
 
-pub struct MenuPanelApis {
-    pub(crate) request: Arc<dyn ApiRequest>,
+pub struct MenuPanelApis<C> {
+    pub(crate) client: QQApiClient<C>,
 }
 
-impl QQApiClient {
-    pub fn menu_panel(&self) -> MenuPanelApis {
+impl<C> QQApiClient<C> {
+    pub fn menu_panel(&self) -> MenuPanelApis<C> {
         MenuPanelApis {
-            request: Arc::clone(&self.request),
+            client: self.clone(),
         }
     }
 }

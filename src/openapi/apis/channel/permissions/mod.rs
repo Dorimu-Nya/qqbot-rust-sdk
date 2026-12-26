@@ -1,6 +1,4 @@
-use std::sync::Arc;
-
-use super::super::super::api_request::ApiRequest;
+use super::super::super::api::QQApiClient;
 use super::ChannelApis;
 
 mod channel_permissions;
@@ -9,14 +7,14 @@ pub mod models;
 mod put_channel_permissions;
 mod put_channel_roles_permissions;
 
-pub struct PermissionsApi {
-    pub(crate) request: Arc<dyn ApiRequest>,
+pub struct PermissionsApi<C> {
+    pub(crate) client: QQApiClient<C>,
 }
 
-impl ChannelApis {
-    pub fn permissions(&self) -> PermissionsApi {
+impl<C> ChannelApis<C> {
+    pub fn permissions(&self) -> PermissionsApi<C> {
         PermissionsApi {
-            request: Arc::clone(&self.request),
+            client: self.client.clone(),
         }
     }
 }

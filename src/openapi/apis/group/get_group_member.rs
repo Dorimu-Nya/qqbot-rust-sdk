@@ -1,11 +1,10 @@
 use http::Method;
 use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 
-use super::super::super::api_request::{ApiRequestError, ApiRequestExt};
-use super::super::super::models::err_resp::ErrResp;
+use super::super::super::api::{ApiRequestError, HttpClient};
 use super::GroupApis;
 
-impl GroupApis {
+impl<C: HttpClient> GroupApis<C> {
     /// 获取群成员信息
     ///
     /// 获取指定群成员的详细信息。
@@ -19,13 +18,13 @@ impl GroupApis {
         &self,
         group_openid: &str,
         member_openid: &str,
-    ) -> Result<super::models::group_member::GroupMember, ApiRequestError<ErrResp>> {
+    ) -> Result<super::models::group_member::GroupMember, ApiRequestError> {
         let group_openid = utf8_percent_encode(group_openid, NON_ALPHANUMERIC);
         let member_openid = utf8_percent_encode(member_openid, NON_ALPHANUMERIC);
         let path = format!("v2/groups/{group_openid}/members/{member_openid}");
 
-        self.request
-            .request::<serde_json::Value, super::models::group_member::GroupMember, ErrResp>(
+        self.client
+            .request::<serde_json::Value, super::models::group_member::GroupMember>(
                 &path,
                 Method::GET,
                 None,

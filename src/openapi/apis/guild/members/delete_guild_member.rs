@@ -1,17 +1,16 @@
 use http::Method;
 
-use super::super::super::super::api_request::{ApiRequestError, ApiRequestExt};
-use super::super::super::super::models::err_resp::ErrResp;
+use super::super::super::super::api::{ApiRequestError, HttpClient};
 use super::models::delete_member_options::DeleteMemberOptions;
 use super::MembersApi;
 
-impl MembersApi {
+impl<C: HttpClient> MembersApi<C> {
     pub async fn delete_guild_member(
         &self,
         guild_id: &str,
         user_id: &str,
         options: Option<&DeleteMemberOptions>,
-    ) -> Result<serde_json::Value, ApiRequestError<ErrResp>> {
+    ) -> Result<serde_json::Value, ApiRequestError> {
         let path = format!("guilds/{guild_id}/members/{user_id}");
         let mut query = Vec::new();
         if let Some(options) = options {
@@ -23,8 +22,8 @@ impl MembersApi {
             }
         }
 
-        self.request
-            .request::<serde_json::Value, serde_json::Value, ErrResp>(
+        self.client
+            .request::<serde_json::Value, serde_json::Value>(
                 &path,
                 Method::DELETE,
                 Some(&query),

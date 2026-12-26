@@ -1,8 +1,7 @@
 use http::Method;
 use serde::{Deserialize, Serialize};
 
-use super::super::super::super::api_request::{ApiRequestError, ApiRequestExt};
-use super::super::super::super::models::err_resp::ErrResp;
+use super::super::super::super::api::{ApiRequestError, HttpClient};
 use super::AudioApi;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -15,14 +14,14 @@ pub struct PostAudioRequest {
     pub status: Option<i32>,
 }
 
-impl AudioApi {
+impl<C: HttpClient> AudioApi<C> {
     pub async fn post_audio(
         &self,
         channel_id: &str,
         body: &PostAudioRequest,
-    ) -> Result<serde_json::Value, ApiRequestError<ErrResp>> {
+    ) -> Result<serde_json::Value, ApiRequestError> {
         let path = format!("channels/{channel_id}/audio");
-        self.request
+        self.client
             .request(&path, Method::POST, None, Some(body))
             .await
     }

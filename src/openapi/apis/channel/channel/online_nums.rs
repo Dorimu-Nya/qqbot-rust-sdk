@@ -1,18 +1,17 @@
 use http::Method;
 
-use super::super::super::super::api_request::{ApiRequestError, ApiRequestExt};
-use super::super::super::super::models::err_resp::ErrResp;
+use super::super::super::super::api::{ApiRequestError, HttpClient};
 use super::models::online_nums_response::OnlineNumsResponse;
 use super::ChannelApi;
 
-impl ChannelApi {
+impl<C: HttpClient> ChannelApi<C> {
     pub async fn online_nums(
         &self,
         channel_id: &str,
-    ) -> Result<OnlineNumsResponse, ApiRequestError<ErrResp>> {
+    ) -> Result<OnlineNumsResponse, ApiRequestError> {
         let path = format!("channels/{channel_id}/online_nums");
-        self.request
-            .request::<serde_json::Value, OnlineNumsResponse, ErrResp>(
+        self.client
+            .request::<serde_json::Value, OnlineNumsResponse>(
                 &path,
                 Method::GET,
                 None,

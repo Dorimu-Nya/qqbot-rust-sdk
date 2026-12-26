@@ -1,7 +1,4 @@
-use std::sync::Arc;
-
 use super::super::api::QQApiClient;
-use super::super::api_request::ApiRequest;
 
 pub mod announces;
 pub mod channel;
@@ -12,14 +9,14 @@ pub mod permissions;
 pub mod roles;
 pub mod settings;
 
-pub struct GuildApis {
-    pub(crate) request: Arc<dyn ApiRequest>,
+pub struct GuildApis<C> {
+    pub(crate) client: QQApiClient<C>,
 }
 
-impl QQApiClient {
-    pub fn guild(&self) -> GuildApis {
+impl<C> QQApiClient<C> {
+    pub fn guild(&self) -> GuildApis<C> {
         GuildApis {
-            request: Arc::clone(&self.request),
+            client: self.clone(),
         }
     }
 }

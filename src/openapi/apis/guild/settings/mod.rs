@@ -1,19 +1,17 @@
-use std::sync::Arc;
-
-use super::super::super::api_request::ApiRequest;
+use super::super::super::api::QQApiClient;
 use super::GuildApis;
 
 mod get_message_setting;
 pub mod models;
 
-pub struct SettingsApi {
-    pub(crate) request: Arc<dyn ApiRequest>,
+pub struct SettingsApi<C> {
+    pub(crate) client: QQApiClient<C>,
 }
 
-impl GuildApis {
-    pub fn settings(&self) -> SettingsApi {
+impl<C> GuildApis<C> {
+    pub fn settings(&self) -> SettingsApi<C> {
         SettingsApi {
-            request: Arc::clone(&self.request),
+            client: self.client.clone(),
         }
     }
 }

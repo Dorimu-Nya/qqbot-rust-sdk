@@ -1,11 +1,10 @@
 use http::Method;
 use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 
-use super::super::super::api_request::{ApiRequestError, ApiRequestExt};
-use super::super::super::models::err_resp::ErrResp;
+use super::super::super::api::{ApiRequestError, HttpClient};
 use super::GroupApis;
 
-impl GroupApis {
+impl<C: HttpClient> GroupApis<C> {
     /// 群成员批量移除
     ///
     /// 批量移除群成员，单次最多 20 个，可选择同时加入黑名单。
@@ -21,16 +20,15 @@ impl GroupApis {
         body: &super::models::batch_remove_members_request::BatchRemoveMembersRequest,
     ) -> Result<
         super::models::batch_remove_members_response::BatchRemoveMembersResponse,
-        ApiRequestError<ErrResp>,
+        ApiRequestError,
     > {
         let group_openid = utf8_percent_encode(group_openid, NON_ALPHANUMERIC);
         let path = format!("v2/groups/{group_openid}/batch_remove_members");
 
-        self.request
+        self.client
             .request::<
                 _,
                 super::models::batch_remove_members_response::BatchRemoveMembersResponse,
-                ErrResp,
             >(&path, Method::POST, None, Some(body))
             .await
     }

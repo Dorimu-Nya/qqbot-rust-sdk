@@ -1,23 +1,22 @@
 use http::Method;
 use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 
-use super::super::super::super::api_request::{ApiRequestError, ApiRequestExt};
-use super::super::super::super::models::err_resp::ErrResp;
+use super::super::super::super::api::{ApiRequestError, HttpClient};
 use super::GroupApi;
 
-impl GroupApi {
+impl<C: HttpClient> GroupApi<C> {
     pub async fn post_group_message(
         &self,
         group_openid: &str,
         body: &super::super::models::send_message_request::SendMessageRequest,
     ) -> Result<
         super::super::models::send_message_response::SendMessageResponse,
-        ApiRequestError<ErrResp>,
+        ApiRequestError,
     > {
         let group_openid = utf8_percent_encode(group_openid, NON_ALPHANUMERIC);
         let path = format!("v2/groups/{group_openid}/messages");
 
-        self.request
+        self.client
             .request(&path, Method::POST, None, Some(body))
             .await
     }

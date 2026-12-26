@@ -1,16 +1,16 @@
 use http::Method;
 
-use super::super::super::api_request::{ApiRequestError, ApiRequestExt};
-use super::super::super::models::{err_resp::ErrResp, guild::Guild};
+use super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::models::guild::Guild;
 use super::UserApis;
 
-impl UserApis {
+impl<C: HttpClient> UserApis<C> {
     pub async fn me_guilds(
         &self,
         before: Option<&str>,
         after: Option<&str>,
         limit: Option<u32>,
-    ) -> Result<Vec<Guild>, ApiRequestError<ErrResp>> {
+    ) -> Result<Vec<Guild>, ApiRequestError> {
         let mut query = Vec::new();
         if let Some(before) = before {
             query.push(("before", before.to_owned()));
@@ -22,8 +22,8 @@ impl UserApis {
             query.push(("limit", limit.to_string()));
         }
 
-        self.request
-            .request::<serde_json::Value, Vec<Guild>, ErrResp>(
+        self.client
+            .request::<serde_json::Value, Vec<Guild>>(
                 "users/@me/guilds",
                 Method::GET,
                 Some(&query),

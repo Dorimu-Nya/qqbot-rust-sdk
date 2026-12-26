@@ -1,12 +1,11 @@
 use http::Method;
 use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 
-use super::super::super::super::api_request::{ApiRequestError, ApiRequestExt};
-use super::super::super::super::models::err_resp::ErrResp;
+use super::super::super::super::api::{ApiRequestError, HttpClient};
 use super::models::reaction_users_response::ReactionUsersResponse;
 use super::ReactionApi;
 
-impl ReactionApi {
+impl<C: HttpClient> ReactionApi<C> {
     pub async fn get_message_reaction_users(
         &self,
         channel_id: &str,
@@ -15,7 +14,7 @@ impl ReactionApi {
         reaction_id: &str,
         cookie: Option<&str>,
         limit: Option<u32>,
-    ) -> Result<ReactionUsersResponse, ApiRequestError<ErrResp>> {
+    ) -> Result<ReactionUsersResponse, ApiRequestError> {
         let reaction_id = utf8_percent_encode(reaction_id, NON_ALPHANUMERIC);
         let path = format!(
             "channels/{channel_id}/messages/{message_id}/reactions/{reaction_type}/{reaction_id}"
@@ -28,8 +27,8 @@ impl ReactionApi {
             query.push(("limit", limit.to_string()));
         }
 
-        self.request
-            .request::<serde_json::Value, ReactionUsersResponse, ErrResp>(
+        self.client
+            .request::<serde_json::Value, ReactionUsersResponse>(
                 &path,
                 Method::GET,
                 Some(&query),

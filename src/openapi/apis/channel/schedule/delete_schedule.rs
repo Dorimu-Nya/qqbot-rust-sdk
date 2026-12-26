@@ -1,18 +1,17 @@
 use http::Method;
 
-use super::super::super::super::api_request::{ApiRequestError, ApiRequestExt};
-use super::super::super::super::models::err_resp::ErrResp;
+use super::super::super::super::api::{ApiRequestError, HttpClient};
 use super::ScheduleApi;
 
-impl ScheduleApi {
+impl<C: HttpClient> ScheduleApi<C> {
     pub async fn delete_schedule(
         &self,
         channel_id: &str,
         schedule_id: &str,
-    ) -> Result<serde_json::Value, ApiRequestError<ErrResp>> {
+    ) -> Result<serde_json::Value, ApiRequestError> {
         let path = format!("channels/{channel_id}/schedules/{schedule_id}");
-        self.request
-            .request::<serde_json::Value, serde_json::Value, ErrResp>(
+        self.client
+            .request::<serde_json::Value, serde_json::Value>(
                 &path,
                 Method::DELETE,
                 None,

@@ -1,6 +1,4 @@
-use std::sync::Arc;
-
-use super::super::super::api_request::ApiRequest;
+use super::super::super::api::QQApiClient;
 use super::ChannelApis;
 
 mod create_thread;
@@ -9,14 +7,14 @@ mod get_thread;
 mod list_threads;
 pub mod models;
 
-pub struct ThreadApi {
-    pub(crate) request: Arc<dyn ApiRequest>,
+pub struct ThreadApi<C> {
+    pub(crate) client: QQApiClient<C>,
 }
 
-impl ChannelApis {
-    pub fn thread(&self) -> ThreadApi {
+impl<C> ChannelApis<C> {
+    pub fn thread(&self) -> ThreadApi<C> {
         ThreadApi {
-            request: Arc::clone(&self.request),
+            client: self.client.clone(),
         }
     }
 }
