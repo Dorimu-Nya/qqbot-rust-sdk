@@ -13,6 +13,7 @@ pub struct ScheduleApi<C> {
 }
 
 impl<C> ChannelApis<C> {
+    #[deprecated(note = "频道日程相关接口已下线（20261223）")]
     pub fn schedule(&self) -> ScheduleApi<C> {
         ScheduleApi {
             client: self.client.clone(),

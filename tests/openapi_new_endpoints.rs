@@ -207,7 +207,7 @@ fn group_info_bot_state_and_announces() {
 
     let reqs = mock.take_recorded();
     assert_eq!(reqs[0].method, Method::GET);
-    assert!(reqs[0].uri.ends_with("/v2/groups/GRP%2F1/info"));
+    assert_eq!(reqs[0].uri, "https://api.bot.qq.com/v2/groups/GRP%2F1/info");
     assert!(reqs[1].uri.ends_with("/v2/groups/GRP1/bot_state"));
     assert!(reqs[2].uri.ends_with("/v2/groups/GRP1/announces?cursor=&limit=10"));
 }

@@ -62,6 +62,7 @@ macro_rules! event_kind_output {
             }
 
             impl From<&$event_name> for [<$event_name Kind>] {
+                #[allow(deprecated)]
                 fn from(event: &$event_name) -> Self {
                     match event {
                         $($kind_match_arm_output)*
@@ -132,6 +133,7 @@ macro_rules! event_data_output {
             /// 返回当前事件变体携带的数据。
             ///
             /// 不携带数据的事件返回 `()`。
+            #[allow(deprecated)]
             pub fn data(&self) -> &(dyn ::std::any::Any + Send + Sync) {
                 match self {
                     $($data_match_arm_output)*

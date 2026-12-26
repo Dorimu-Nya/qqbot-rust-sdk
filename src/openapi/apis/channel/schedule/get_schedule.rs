@@ -5,6 +5,7 @@ use super::models::schedule::Schedule;
 use super::ScheduleApi;
 
 impl<C: HttpClient> ScheduleApi<C> {
+    #[deprecated(note = "频道日程相关接口已下线（20261223）")]
     pub async fn get_schedule(
         &self,
         channel_id: &str,

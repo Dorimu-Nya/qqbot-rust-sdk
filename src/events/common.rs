@@ -14,8 +14,13 @@ pub struct User {
     /// 用户唯一标识（OpenID 格式）
     pub id: Option<String>,
     /// 用户昵称
+    #[serde(default)]
     pub username: String,
+    /// 用户头像 URL
+    #[serde(default)]
+    pub avatar: Option<String>,
     /// 是否为机器人
+    #[serde(default)]
     pub bot: bool,
     /// 跨应用统一用户 OpenID（可能为空）
     pub union_openid: Option<String>,
@@ -42,7 +47,11 @@ pub struct GroupUser {
     /// 群成员 OpenID（群聊场景使用）
     pub member_openid: String,
     /// 群内角色。member=普通成员, admin=管理员, owner=群主
+    #[serde(default)]
     pub member_role: String,
+    /// 用户在群内的昵称
+    #[serde(default)]
+    pub member_nickname: Option<String>,
 }
 
 /// 消息场景
@@ -52,7 +61,7 @@ pub struct GroupUser {
 /// 参考2: <https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_at_message_create.html#schema-arkdata>
 ///
 /// 参考3: <https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/group_message_create.html#schema-messagescene>
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct MessageScene {
     /// 场景来源。default=默认聊天窗口
     pub source: Option<String>,
@@ -75,6 +84,12 @@ pub struct MessageAttachment {
     pub width: Option<i64>,
     pub size: Option<i64>,
     pub url: Option<String>,
+    /// 语音消息 SILK 等转换后的 WAV 文件 URL
+    #[serde(default)]
+    pub voice_wav_url: Option<String>,
+    /// 语音消息 ASR 参考结果
+    #[serde(default)]
+    pub asr_refer_text: Option<String>,
 }
 
 /// ARKData
@@ -90,7 +105,7 @@ pub struct ARKData {
     pub prompt: String,
     /// 卡片消息类型标识
     ///
-    /// 如：tuwen = 图文 H5（如快手分享链接） feed = 图文卡片（群相册、频道帖子、分享卡片） miniapp = 小程序（微信小程序、QQ 小程序、哔哩哔哩等） map = 位置卡片 contact_card = 好友名片 video_share = 视频分享 music_together = 一起听歌
+    /// 如：tuwen = 图文 H5（如快手分享链接） feed = 图文卡片（群相册、频道帖子、分享卡片） miniapp = 小程序（微信小程序、QQ 小程序、哔哩哔哩等） map = 位置卡片 contact_card = 好友名片 video_share = 视频分享 music_together = 一起听歌 picture = 图片
     pub ark_type: String,
     /// 卡片消息类型的中文名称，如"图文 H5"、"小程序"、"图文卡片"
     pub ark_name: String,

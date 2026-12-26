@@ -4,6 +4,41 @@ use super::super::common::MessageScene;
 use crate::events::common::{C2cUser, MsgElement};
 use serde::{Deserialize, Serialize};
 
+/// 单聊戳一戳用户信息
+///
+/// 参考: <https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/c2c_message_create.html>
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct C2cNudgeUser {
+    /// 用户 OpenID，等于 `user_openid`
+    #[serde(default)]
+    pub id: Option<String>,
+    /// 用户名称
+    #[serde(default)]
+    pub username: Option<String>,
+    /// 用户 OpenID
+    #[serde(default)]
+    pub user_openid: Option<String>,
+    /// 用户统一 OpenID
+    #[serde(default)]
+    pub union_openid: Option<String>,
+}
+
+/// 单聊戳一戳信息（`message_type = 104` 时返回）
+///
+/// 参考: <https://bot.q.qq.com/wiki/develop/api-v2/autogen/event/c2c_message_create.html>
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct C2cNudge {
+    /// 戳一戳发起者
+    #[serde(default)]
+    pub from: Option<C2cNudgeUser>,
+    /// 戳一戳接收者
+    #[serde(default)]
+    pub to: Option<C2cNudgeUser>,
+    /// 动作文案，当前默认是「戳一戳」
+    #[serde(default)]
+    pub action: Option<String>,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 /// 单聊消息事件
 ///
@@ -13,11 +48,11 @@ pub struct C2cMessage {
     pub id: String,
     /// 发送者（user_openid 有值）
     pub author: C2cUser,
-    /// 消息文本内容
+    /// 消息文本内容（`message_type=104` 时为戳一戳文案）
     pub content: Option<String>,
     /// 消息发送时间，RFC3339 格式
     pub timestamp: Option<String>,
-    /// 消息内容类型: 0=普通文本, 3=结构化卡片, 101=并行消息, 102=聊天记录, 103=引用消息
+    /// 消息内容类型: 0=普通文本, 3=结构化卡片, 101=并行消息, 102=聊天记录, 103=引用消息, 104=戳一戳
     pub message_type: Option<u32>,
     /// 消息场景上下文（含消息索引、鉴权令牌等）
     pub message_scene: Option<MessageScene>,
@@ -27,6 +62,9 @@ pub struct C2cMessage {
     pub ark_data: Option<ARKData>,
     /// 消息元素列表（message_type=103 引用消息时包含被引用内容）
     pub msg_elements: Option<Vec<MsgElement>>,
+    /// 戳一戳信息（仅 `message_type=104` 时返回）
+    #[serde(default)]
+    pub nudge: Option<C2cNudge>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

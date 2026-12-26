@@ -4,6 +4,7 @@ use super::super::super::super::api::{ApiRequestError, HttpClient};
 use super::AnnouncesApi;
 
 impl<C: HttpClient> AnnouncesApi<C> {
+    #[deprecated(note = "频道公告接口已下线")]
     pub async fn clean_guild_announces(
         &self,
         guild_id: &str,
