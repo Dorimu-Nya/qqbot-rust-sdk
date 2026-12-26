@@ -1,12 +1,25 @@
 use http::header::CONTENT_TYPE;
-use http::{Request, Response, StatusCode};
+use http::{Request, Response};
 use serde::de::DeserializeOwned;
 use serde::Serialize;
+use thiserror::Error;
 
 use super::HttpClient;
 
+#[derive(Debug, Error)]
+pub enum ReqwestError {
+    #[error(transparent)]
+    Request(#[from] reqwest::Error),
+    #[error("failed to deserialize response body: {source}; raw body: {body}")]
+    Deserialize {
+        #[source]
+        source: serde_json::Error,
+        body: String,
+    },
+}
+
 impl HttpClient for reqwest::Client {
-    type Error = reqwest::Error;
+    type Error = ReqwestError;
 
     async fn send<Req, Resp, Err>(
         &self,
@@ -39,20 +52,30 @@ impl HttpClient for reqwest::Client {
         let status = resp.status();
         let version = resp.version();
         let headers = resp.headers().clone();
+        let bytes = resp.bytes().await?;
 
         let body = if status.is_success() {
-            if status == StatusCode::NO_CONTENT || resp.content_length() == Some(0) {
-                if let Ok(value) = serde_json::from_slice::<Resp>(b"null") {
-                    let mut response = Response::new(Ok(value));
-                    *response.status_mut() = status;
-                    *response.version_mut() = version;
-                    *response.headers_mut() = headers;
-                    return Ok(response);
+            let slice = if bytes.is_empty() {
+                b"null".as_slice()
+            } else {
+                &bytes
+            };
+            // 为了后续如果出现序列化 错误的情况能够修正代码，先拿到原始文本再序列化
+            let data = serde_json::from_slice::<Resp>(slice).map_err(|source| {
+                ReqwestError::Deserialize {
+                    source,
+                    body: String::from_utf8_lossy(&bytes).into_owned(),
                 }
-            }
-            Ok(resp.json::<Resp>().await?)
+            })?;
+            Ok(data)
         } else {
-            Err(resp.json::<Err>().await?)
+            let err = serde_json::from_slice::<Err>(&bytes).map_err(|source| {
+                ReqwestError::Deserialize {
+                    source,
+                    body: String::from_utf8_lossy(&bytes).into_owned(),
+                }
+            })?;
+            Err(err)
         };
 
         let mut response = Response::new(body);
