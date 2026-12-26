@@ -89,8 +89,7 @@ impl<C: HttpClient> QQApiClient<C> {
         let response = self
             .request
             .send::<_, ResponseBody, ErrResp>(request)
-            .await
-            .map_err(|err| ApiRequestError::Transport(Box::new(err)))?;
+            .await?;
         let status = response.status();
         match response.into_body() {
             Ok(data) => Ok(data),
@@ -105,8 +104,7 @@ impl<C: HttpClient> QQApiClient<C> {
                 let response = self
                     .request
                     .send::<_, ResponseBody, ErrResp>(request)
-                    .await
-                    .map_err(|err| ApiRequestError::Transport(Box::new(err)))?;
+                    .await?;
                 let status = response.status();
                 match response.into_body() {
                     Ok(data) => Ok(data),
@@ -130,8 +128,7 @@ impl<C: HttpClient> QQApiClient<C> {
         let response = self
             .request
             .send::<GetAppAccessTokenReq, GetAppAccessTokenResp, ErrResp>(request)
-            .await
-            .map_err(|err| ApiRequestError::Transport(Box::new(err)))?;
+            .await?;
         let status = response.status();
         match response.into_body() {
             Ok(token) => {

@@ -2,29 +2,16 @@ use http::header::CONTENT_TYPE;
 use http::{Request, Response};
 use serde::de::DeserializeOwned;
 use serde::Serialize;
-use thiserror::Error;
 
-use super::HttpClient;
-
-#[derive(Debug, Error)]
-pub enum ReqwestError {
-    #[error(transparent)]
-    Request(#[from] reqwest::Error),
-    #[error("failed to deserialize response body: {source}; raw body: {body}")]
-    Deserialize {
-        #[source]
-        source: serde_json::Error,
-        body: String,
-    },
-}
+use super::{HttpClient, HttpClientError};
 
 impl HttpClient for reqwest::Client {
-    type Error = ReqwestError;
+    type Error = reqwest::Error;
 
     async fn send<Req, Resp, Err>(
         &self,
         request: Request<Req>,
-    ) -> Result<Response<Result<Resp, Err>>, Self::Error>
+    ) -> Result<Response<Result<Resp, Err>>, HttpClientError<Self::Error>>
     where
         Req: Serialize + Send,
         Resp: DeserializeOwned,
@@ -48,11 +35,11 @@ impl HttpClient for reqwest::Client {
             }
         }
 
-        let resp = builder.send().await?;
+        let resp = builder.send().await.map_err(HttpClientError::Transport)?;
         let status = resp.status();
         let version = resp.version();
         let headers = resp.headers().clone();
-        let bytes = resp.bytes().await?;
+        let bytes = resp.bytes().await.map_err(HttpClientError::Transport)?;
 
         let body = if status.is_success() {
             let slice = if bytes.is_empty() {
@@ -60,9 +47,8 @@ impl HttpClient for reqwest::Client {
             } else {
                 &bytes
             };
-            // 为了后续如果出现序列化 错误的情况能够修正代码，先拿到原始文本再序列化
             let data = serde_json::from_slice::<Resp>(slice).map_err(|source| {
-                ReqwestError::Deserialize {
+                HttpClientError::Deserialize {
                     source,
                     body: String::from_utf8_lossy(&bytes).into_owned(),
                 }
@@ -70,7 +56,7 @@ impl HttpClient for reqwest::Client {
             Ok(data)
         } else {
             let err = serde_json::from_slice::<Err>(&bytes).map_err(|source| {
-                ReqwestError::Deserialize {
+                HttpClientError::Deserialize {
                     source,
                     body: String::from_utf8_lossy(&bytes).into_owned(),
                 }
