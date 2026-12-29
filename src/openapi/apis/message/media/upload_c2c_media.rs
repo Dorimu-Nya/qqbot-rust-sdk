@@ -1,10 +1,10 @@
 use http::Method;
 use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::MediaApi;
 
-impl<C: HttpClient> MediaApi<C> {
+impl MediaApi {
     pub async fn upload_c2c_media(
         &self,
         openid: &str,

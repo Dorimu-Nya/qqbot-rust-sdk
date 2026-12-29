@@ -2,7 +2,7 @@ use http::Method;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::MediaImageApi;
 
 /// 申请图片上传请求体
@@ -40,7 +40,7 @@ pub struct PrepareMediaImageResponse {
     pub extra: Map<String, Value>,
 }
 
-impl<C: HttpClient> MediaImageApi<C> {
+impl MediaImageApi {
     /// 申请图片上传
     ///
     /// 获取预签名上传 URL，直传图片后需调用 `complete` 完成上传。

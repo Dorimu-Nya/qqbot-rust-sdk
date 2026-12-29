@@ -1,10 +1,10 @@
 use http::Method;
 use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::MediaImageApi;
 
-impl<C: HttpClient> MediaImageApi<C> {
+impl MediaImageApi {
     /// 删除图片素材
     ///
     /// 删除指定图片，释放数量配额。

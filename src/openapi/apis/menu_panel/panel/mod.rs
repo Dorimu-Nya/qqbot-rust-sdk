@@ -9,12 +9,12 @@ pub mod models;
 mod update_panel;
 mod update_panel_target;
 
-pub struct PanelApi<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct PanelApi {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> MenuPanelApis<C> {
-    pub fn panel(&self) -> PanelApi<C> {
+impl MenuPanelApis {
+    pub fn panel(&self) -> PanelApi {
         PanelApi {
             client: self.client.clone(),
         }

@@ -2,7 +2,7 @@ use http::Method;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
-use super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::api::ApiRequestError;
 use super::UserApis;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -23,7 +23,7 @@ pub struct CreateDirectMessageResponse {
     pub extra: Map<String, Value>,
 }
 
-impl<C: HttpClient> UserApis<C> {
+impl UserApis {
     pub async fn create_direct_message(
         &self,
         body: &CreateDirectMessageRequest,

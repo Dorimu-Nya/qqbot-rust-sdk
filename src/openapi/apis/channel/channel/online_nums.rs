@@ -1,10 +1,10 @@
 use http::Method;
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::models::online_nums_response::OnlineNumsResponse;
 use super::ChannelApi;
 
-impl<C: HttpClient> ChannelApi<C> {
+impl ChannelApi {
     pub async fn online_nums(
         &self,
         channel_id: &str,

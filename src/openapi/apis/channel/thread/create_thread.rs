@@ -1,11 +1,11 @@
 use http::Method;
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::models::create_thread_request::CreateThreadRequest;
 use super::models::create_thread_response::CreateThreadResponse;
 use super::ThreadApi;
 
-impl<C: HttpClient> ThreadApi<C> {
+impl ThreadApi {
     pub async fn create_thread(
         &self,
         channel_id: &str,

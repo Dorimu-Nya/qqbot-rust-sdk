@@ -1,11 +1,11 @@
 use http::Method;
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::models::api_permission_demand::ApiPermissionDemand;
 use super::models::create_api_permission_demand_request::CreateApiPermissionDemandRequest;
 use super::PermissionsApi;
 
-impl<C: HttpClient> PermissionsApi<C> {
+impl PermissionsApi {
     pub async fn require_api_permissions(
         &self,
         guild_id: &str,

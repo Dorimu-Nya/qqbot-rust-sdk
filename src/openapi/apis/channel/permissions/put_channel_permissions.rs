@@ -1,10 +1,10 @@
 use http::Method;
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::models::modify_channel_permissions_request::ModifyChannelPermissionsRequest;
 use super::PermissionsApi;
 
-impl<C: HttpClient> PermissionsApi<C> {
+impl PermissionsApi {
     pub async fn put_channel_permissions(
         &self,
         channel_id: &str,

@@ -1,10 +1,10 @@
 use http::Method;
 use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::ReactionApi;
 
-impl<C: HttpClient> ReactionApi<C> {
+impl ReactionApi {
     pub async fn create_message_reaction(
         &self,
         channel_id: &str,

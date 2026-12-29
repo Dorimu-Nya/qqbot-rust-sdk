@@ -3,7 +3,7 @@ use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
-use super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::api::ApiRequestError;
 use super::GroupApis;
 
 /// 入群验证问答
@@ -93,7 +93,7 @@ pub struct JoinRequestListResponse {
     pub extra: Map<String, Value>,
 }
 
-impl<C: HttpClient> GroupApis<C> {
+impl GroupApis {
     /// 入群申请列表拉取
     ///
     /// 拉取入群申请列表，支持分页。机器人需拥有群管理员身份。

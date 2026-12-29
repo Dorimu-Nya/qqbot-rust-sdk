@@ -1,9 +1,9 @@
 use http::Method;
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::AnnouncesApi;
 
-impl<C: HttpClient> AnnouncesApi<C> {
+impl AnnouncesApi {
     pub async fn clean_channel_announces(
         &self,
         channel_id: &str,

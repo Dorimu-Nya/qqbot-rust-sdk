@@ -2,7 +2,7 @@ use http::Method;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::models::strategy_enable::StrategyEnable;
 use super::JoinApprovalStrategyApi;
 
@@ -57,7 +57,7 @@ pub struct JoinApprovalStrategiesResponse {
     pub extra: Map<String, Value>,
 }
 
-impl<C: HttpClient> JoinApprovalStrategyApi<C> {
+impl JoinApprovalStrategyApi {
     /// 查询入群自动审批策略列表
     ///
     /// 查询当前生效中的策略列表，按创建时间倒序，支持分页。

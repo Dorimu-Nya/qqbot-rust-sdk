@@ -1,11 +1,11 @@
 use http::Method;
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::models::create_role_request::CreateRoleRequest;
 use super::models::create_role_response::CreateRoleResponse;
 use super::RolesApi;
 
-impl<C: HttpClient> RolesApi<C> {
+impl RolesApi {
     pub async fn post_role(
         &self,
         guild_id: &str,

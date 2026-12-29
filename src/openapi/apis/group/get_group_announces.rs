@@ -3,7 +3,7 @@ use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
-use super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::api::ApiRequestError;
 use super::GroupApis;
 
 /// 群公告或入群须知条目
@@ -54,7 +54,7 @@ pub struct GroupAnnouncesResponse {
     pub extra: Map<String, Value>,
 }
 
-impl<C: HttpClient> GroupApis<C> {
+impl GroupApis {
     /// 查询群公告列表
     ///
     /// 分页查询群公告列表，返回公告与入群须知合并列表。

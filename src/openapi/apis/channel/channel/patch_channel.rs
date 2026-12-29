@@ -1,11 +1,11 @@
 use http::Method;
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::super::super::super::models::channel::Channel;
 use super::models::update_channel_request::UpdateChannelRequest;
 use super::ChannelApi;
 
-impl<C: HttpClient> ChannelApi<C> {
+impl ChannelApi {
     pub async fn patch_channel(
         &self,
         channel_id: &str,

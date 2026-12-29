@@ -1,7 +1,7 @@
 use http::Method;
 use serde::{Deserialize, Serialize};
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::AudioApi;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -14,7 +14,7 @@ pub struct PostAudioRequest {
     pub status: Option<i32>,
 }
 
-impl<C: HttpClient> AudioApi<C> {
+impl AudioApi {
     pub async fn post_audio(
         &self,
         channel_id: &str,

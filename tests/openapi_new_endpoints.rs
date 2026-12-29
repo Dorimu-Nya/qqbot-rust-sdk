@@ -36,9 +36,7 @@ use qqbot_rust_sdk::openapi::apis::message::models::send_message_response::SendM
 use qqbot_rust_sdk::openapi::apis::message::models::suggest_prompt::SuggestPrompt;
 use qqbot_rust_sdk::openapi::apis::user::generate_url_link::GenerateUrlLinkRequest;
 use qqbot_rust_sdk::openapi::constants::TOKEN_URL;
-use qqbot_rust_sdk::openapi::http_client::{HttpClient, HttpClientError};
-use serde::de::DeserializeOwned;
-use serde::Serialize;
+use qqbot_rust_sdk::openapi::http_client::HttpClient;
 use serde_json::{json, Value};
 
 #[derive(Debug, Clone)]
@@ -70,19 +68,16 @@ impl MockHttpClient {
 impl HttpClient for MockHttpClient {
     type Error = std::io::Error;
 
-    async fn send<Req, Resp, Err>(
+    async fn send(
         &self,
-        request: Request<Req>,
-    ) -> Result<Response<Result<Resp, Err>>, HttpClientError<Self::Error>>
-    where
-        Req: Serialize + Send,
-        Resp: DeserializeOwned,
-        Err: DeserializeOwned,
-    {
+        request: Request<Option<Vec<u8>>>,
+    ) -> Result<Response<Vec<u8>>, Self::Error> {
         let method = request.method().clone();
         let uri = request.uri().to_string();
-        let body = request.into_body();
-        let body_value = serde_json::to_value(&body).ok().filter(|v| !v.is_null());
+        let body_value = request
+            .into_body()
+            .and_then(|bytes| serde_json::from_slice::<Value>(&bytes).ok())
+            .filter(|v| !v.is_null());
 
         let raw_resp = if uri == TOKEN_URL {
             json!({
@@ -102,14 +97,7 @@ impl HttpClient for MockHttpClient {
                 .unwrap_or_else(|| json!({}))
         };
 
-        let body_str = serde_json::to_string(&raw_resp).unwrap();
-        let parsed = serde_json::from_str::<Resp>(&body_str).map_err(|source| {
-            HttpClientError::Deserialize {
-                source,
-                body: body_str,
-            }
-        })?;
-        Ok(Response::new(Ok(parsed)))
+        Ok(Response::new(serde_json::to_vec(&raw_resp).unwrap()))
     }
 }
 
@@ -128,7 +116,7 @@ fn block_on<F: Future>(future: F) -> F::Output {
     }
 }
 
-fn make_client(responses: Vec<Value>) -> (QQApiClient<MockHttpClient>, MockHttpClient) {
+fn make_client(responses: Vec<Value>) -> (QQApiClient, MockHttpClient) {
     let mock = MockHttpClient::new(responses);
     let client = QQApiClient::new(mock.clone(), "app_id".to_owned(), "secret".to_owned());
     (client, mock)

@@ -7,12 +7,12 @@ pub mod media;
 pub mod media_image;
 pub mod models;
 
-pub struct MessageApis<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct MessageApis {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> QQApiClient<C> {
-    pub fn message(&self) -> MessageApis<C> {
+impl QQApiClient {
+    pub fn message(&self) -> MessageApis {
         MessageApis {
             client: self.clone(),
         }

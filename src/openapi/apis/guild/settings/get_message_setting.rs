@@ -1,10 +1,10 @@
 use http::Method;
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::models::message_setting::MessageSetting;
 use super::SettingsApi;
 
-impl<C: HttpClient> SettingsApi<C> {
+impl SettingsApi {
     pub async fn get_message_setting(
         &self,
         guild_id: &str,

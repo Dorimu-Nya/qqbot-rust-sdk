@@ -6,12 +6,12 @@ mod delete_own_message_reaction;
 mod get_message_reaction_users;
 pub mod models;
 
-pub struct ReactionApi<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct ReactionApi {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> ChannelApis<C> {
-    pub fn reaction(&self) -> ReactionApi<C> {
+impl ChannelApis {
+    pub fn reaction(&self) -> ReactionApi {
         ReactionApi {
             client: self.client.clone(),
         }

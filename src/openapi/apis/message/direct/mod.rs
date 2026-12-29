@@ -4,12 +4,12 @@ use super::MessageApis;
 mod post_direct_message;
 mod retract_dm_message;
 
-pub struct DirectApi<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct DirectApi {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> MessageApis<C> {
-    pub fn direct(&self) -> DirectApi<C> {
+impl MessageApis {
+    pub fn direct(&self) -> DirectApi {
         DirectApi {
             client: self.client.clone(),
         }

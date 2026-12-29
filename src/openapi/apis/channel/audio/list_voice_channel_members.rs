@@ -1,10 +1,10 @@
 use http::Method;
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::super::super::super::models::member::Member;
 use super::AudioApi;
 
-impl<C: HttpClient> AudioApi<C> {
+impl AudioApi {
     pub async fn list_voice_channel_members(
         &self,
         channel_id: &str,

@@ -7,12 +7,12 @@ mod get_thread;
 mod list_threads;
 pub mod models;
 
-pub struct ThreadApi<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct ThreadApi {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> ChannelApis<C> {
-    pub fn thread(&self) -> ThreadApi<C> {
+impl ChannelApis {
+    pub fn thread(&self) -> ThreadApi {
         ThreadApi {
             client: self.client.clone(),
         }

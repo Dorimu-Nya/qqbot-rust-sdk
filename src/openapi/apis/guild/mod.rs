@@ -9,12 +9,12 @@ pub mod permissions;
 pub mod roles;
 pub mod settings;
 
-pub struct GuildApis<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct GuildApis {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> QQApiClient<C> {
-    pub fn guild(&self) -> GuildApis<C> {
+impl QQApiClient {
+    pub fn guild(&self) -> GuildApis {
         GuildApis {
             client: self.clone(),
         }

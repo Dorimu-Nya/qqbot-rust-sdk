@@ -1,9 +1,9 @@
 use http::Method;
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::AudioApi;
 
-impl<C: HttpClient> AudioApi<C> {
+impl AudioApi {
     pub async fn put_mic(
         &self,
         channel_id: &str,

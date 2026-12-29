@@ -6,12 +6,12 @@ pub mod get_user_info;
 mod me;
 pub mod me_guilds;
 
-pub struct UserApis<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct UserApis {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> QQApiClient<C> {
-    pub fn user(&self) -> UserApis<C> {
+impl QQApiClient {
+    pub fn user(&self) -> UserApis {
         UserApis {
             client: self.clone(),
         }

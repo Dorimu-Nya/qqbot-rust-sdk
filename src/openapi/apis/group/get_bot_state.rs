@@ -3,7 +3,7 @@ use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
-use super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::api::ApiRequestError;
 use super::GroupApis;
 
 /// 机器人管理员权限项及群主授权状态
@@ -48,7 +48,7 @@ pub struct GroupBotState {
     pub extra: Map<String, Value>,
 }
 
-impl<C: HttpClient> GroupApis<C> {
+impl GroupApis {
     /// 获取机器人群内状态
     ///
     /// 获取机器人在指定群中的状态信息。

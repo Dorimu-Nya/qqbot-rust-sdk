@@ -7,12 +7,12 @@ pub mod models;
 mod online_nums;
 mod patch_channel;
 
-pub struct ChannelApi<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct ChannelApi {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> ChannelApis<C> {
-    pub fn channel(&self) -> ChannelApi<C> {
+impl ChannelApis {
+    pub fn channel(&self) -> ChannelApi {
         ChannelApi {
             client: self.client.clone(),
         }

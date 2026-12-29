@@ -1,10 +1,10 @@
 use http::Method;
 use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::JoinApprovalStrategyApi;
 
-impl<C: HttpClient> JoinApprovalStrategyApi<C> {
+impl JoinApprovalStrategyApi {
     /// 删除入群自动审批策略
     ///
     /// 删除指定的入群自动审批策略。

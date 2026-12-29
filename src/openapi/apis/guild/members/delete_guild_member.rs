@@ -1,10 +1,10 @@
 use http::Method;
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::models::delete_member_options::DeleteMemberOptions;
 use super::MembersApi;
 
-impl<C: HttpClient> MembersApi<C> {
+impl MembersApi {
     pub async fn delete_guild_member(
         &self,
         guild_id: &str,

@@ -9,12 +9,12 @@ pub mod reaction;
 pub mod schedule;
 pub mod thread;
 
-pub struct ChannelApis<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct ChannelApis {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> QQApiClient<C> {
-    pub fn channel(&self) -> ChannelApis<C> {
+impl QQApiClient {
+    pub fn channel(&self) -> ChannelApis {
         ChannelApis {
             client: self.clone(),
         }

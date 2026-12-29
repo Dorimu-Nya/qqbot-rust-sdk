@@ -3,12 +3,12 @@ use super::super::api::QQApiClient;
 pub mod menu;
 pub mod panel;
 
-pub struct MenuPanelApis<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct MenuPanelApis {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> QQApiClient<C> {
-    pub fn menu_panel(&self) -> MenuPanelApis<C> {
+impl QQApiClient {
+    pub fn menu_panel(&self) -> MenuPanelApis {
         MenuPanelApis {
             client: self.clone(),
         }

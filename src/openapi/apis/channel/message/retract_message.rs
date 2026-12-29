@@ -1,10 +1,10 @@
 use http::Method;
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::super::super::message::models::delete_message_options::DeleteMessageOptions;
 use super::MessageApi;
 
-impl<C: HttpClient> MessageApi<C> {
+impl MessageApi {
     pub async fn retract_message(
         &self,
         channel_id: &str,

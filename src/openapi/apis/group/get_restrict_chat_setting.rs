@@ -3,7 +3,7 @@ use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
-use super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::api::ApiRequestError;
 use super::GroupApis;
 
 /// 定时禁言规则
@@ -105,7 +105,7 @@ pub struct RestrictChatSettingResponse {
     pub extra: Map<String, Value>,
 }
 
-impl<C: HttpClient> GroupApis<C> {
+impl GroupApis {
     /// 查询群禁言状态
     ///
     /// 查询群禁言状态，包含全员禁言模式与成员级禁言列表。机器人需拥有群管理员身份。

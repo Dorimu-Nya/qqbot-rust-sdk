@@ -2,7 +2,7 @@ use http::Method;
 use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 use serde::{Deserialize, Serialize};
 
-use super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::api::ApiRequestError;
 use super::GroupApis;
 
 /// 群成员禁言操作类型
@@ -42,7 +42,7 @@ pub struct SetRestrictChatSettingRequest {
     pub members: Vec<SetMemberMuteState>,
 }
 
-impl<C: HttpClient> GroupApis<C> {
+impl GroupApis {
     /// 设置群成员禁言
     ///
     /// 设置群成员级禁言。机器人需拥有群管理员身份，最大禁言时长为 30 天。

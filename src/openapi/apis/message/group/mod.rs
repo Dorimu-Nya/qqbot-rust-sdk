@@ -4,12 +4,12 @@ use super::MessageApis;
 mod post_group_message;
 mod retract_group_message;
 
-pub struct GroupApi<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct GroupApi {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> MessageApis<C> {
-    pub fn group(&self) -> GroupApi<C> {
+impl MessageApis {
+    pub fn group(&self) -> GroupApi {
         GroupApi {
             client: self.client.clone(),
         }

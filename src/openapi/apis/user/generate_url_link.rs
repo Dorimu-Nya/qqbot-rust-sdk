@@ -2,7 +2,7 @@ use http::Method;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
-use super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::api::ApiRequestError;
 use super::UserApis;
 
 /// 生成分享链接请求体
@@ -39,7 +39,7 @@ pub struct GenerateUrlLinkResponse {
     pub extra: Map<String, Value>,
 }
 
-impl<C: HttpClient> UserApis<C> {
+impl UserApis {
     /// 生成分享链接
     ///
     /// 生成带自定义参数的机器人分享链接，用于邀请用户添加机器人为好友。

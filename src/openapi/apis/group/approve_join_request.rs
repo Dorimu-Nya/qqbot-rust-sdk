@@ -2,7 +2,7 @@ use http::Method;
 use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 use serde::{Deserialize, Serialize};
 
-use super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::api::ApiRequestError;
 use super::GroupApis;
 
 /// 入群申请审批动作
@@ -35,7 +35,7 @@ pub struct ApproveJoinRequestBody {
     pub add_to_member_blacklist: Option<bool>,
 }
 
-impl<C: HttpClient> GroupApis<C> {
+impl GroupApis {
     /// 入群申请审批
     ///
     /// 审批入群申请：`approve` 通过，`decline` 拒绝。机器人需拥有群管理员身份。

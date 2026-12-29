@@ -5,12 +5,12 @@ pub mod models;
 mod upload_c2c_media;
 mod upload_group_media;
 
-pub struct MediaApi<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct MediaApi {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> MessageApis<C> {
-    pub fn media(&self) -> MediaApi<C> {
+impl MessageApis {
+    pub fn media(&self) -> MediaApi {
         MediaApi {
             client: self.client.clone(),
         }

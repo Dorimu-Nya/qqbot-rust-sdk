@@ -3,7 +3,7 @@ use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
-use super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::api::ApiRequestError;
 use super::GroupApis;
 
 /// 群基本信息
@@ -42,7 +42,7 @@ pub struct GroupInfo {
     pub extra: Map<String, Value>,
 }
 
-impl<C: HttpClient> GroupApis<C> {
+impl GroupApis {
     /// 获取群基本信息
     ///
     /// 获取指定群的基本信息。

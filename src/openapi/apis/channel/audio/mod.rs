@@ -6,12 +6,12 @@ mod list_voice_channel_members;
 pub mod post_audio;
 mod put_mic;
 
-pub struct AudioApi<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct AudioApi {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> ChannelApis<C> {
-    pub fn audio(&self) -> AudioApi<C> {
+impl ChannelApis {
+    pub fn audio(&self) -> AudioApi {
         AudioApi {
             client: self.client.clone(),
         }

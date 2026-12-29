@@ -1,11 +1,11 @@
 use http::Method;
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::models::menu_put_request::MenuPutRequest;
 use super::models::menu_put_response::MenuPutResponse;
 use super::MenuApi;
 
-impl<C: HttpClient> MenuApi<C> {
+impl MenuApi {
     pub async fn update_menu(
         &self,
         body: &MenuPutRequest,

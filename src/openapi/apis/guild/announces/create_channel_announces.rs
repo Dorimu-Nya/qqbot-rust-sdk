@@ -1,11 +1,11 @@
 use http::Method;
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::models::announces::Announces;
 use super::models::create_announces_request::CreateAnnouncesRequest;
 use super::AnnouncesApi;
 
-impl<C: HttpClient> AnnouncesApi<C> {
+impl AnnouncesApi {
     pub async fn create_channel_announces(
         &self,
         channel_id: &str,

@@ -1,10 +1,10 @@
 use http::Method;
 use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::C2cApi;
 
-impl<C: HttpClient> C2cApi<C> {
+impl C2cApi {
     pub async fn post_c2c_message(
         &self,
         openid: &str,

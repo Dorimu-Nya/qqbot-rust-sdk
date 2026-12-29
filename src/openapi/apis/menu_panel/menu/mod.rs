@@ -5,12 +5,12 @@ mod get_menu;
 pub mod models;
 mod update_menu;
 
-pub struct MenuApi<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct MenuApi {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> MenuPanelApis<C> {
-    pub fn menu(&self) -> MenuApi<C> {
+impl MenuPanelApis {
+    pub fn menu(&self) -> MenuApi {
         MenuApi {
             client: self.client.clone(),
         }

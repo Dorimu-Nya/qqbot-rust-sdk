@@ -7,12 +7,12 @@ pub mod models;
 mod put_channel_permissions;
 mod put_channel_roles_permissions;
 
-pub struct PermissionsApi<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct PermissionsApi {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> ChannelApis<C> {
-    pub fn permissions(&self) -> PermissionsApi<C> {
+impl ChannelApis {
+    pub fn permissions(&self) -> PermissionsApi {
         PermissionsApi {
             client: self.client.clone(),
         }

@@ -1,10 +1,10 @@
 use http::Method;
 
-use super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::api::ApiRequestError;
 use super::super::super::models::guild::Guild;
 use super::UserApis;
 
-impl<C: HttpClient> UserApis<C> {
+impl UserApis {
     pub async fn me_guilds(
         &self,
         before: Option<&str>,

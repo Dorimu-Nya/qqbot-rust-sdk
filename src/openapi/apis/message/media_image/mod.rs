@@ -6,12 +6,12 @@ mod delete;
 pub mod list;
 pub mod prepare;
 
-pub struct MediaImageApi<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct MediaImageApi {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> MessageApis<C> {
-    pub fn media_image(&self) -> MediaImageApi<C> {
+impl MessageApis {
+    pub fn media_image(&self) -> MediaImageApi {
         MediaImageApi {
             client: self.client.clone(),
         }

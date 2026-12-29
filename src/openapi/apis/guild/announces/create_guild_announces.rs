@@ -1,11 +1,11 @@
 use http::Method;
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::models::announces::Announces;
 use super::models::create_announces_request::CreateAnnouncesRequest;
 use super::AnnouncesApi;
 
-impl<C: HttpClient> AnnouncesApi<C> {
+impl AnnouncesApi {
     #[deprecated(note = "频道公告接口已下线")]
     pub async fn create_guild_announces(
         &self,

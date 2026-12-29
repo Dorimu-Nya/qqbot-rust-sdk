@@ -1,10 +1,10 @@
 use http::Method;
 use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 
-use super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::api::ApiRequestError;
 use super::GroupApis;
 
-impl<C: HttpClient> GroupApis<C> {
+impl GroupApis {
     /// 获取群成员列表
     ///
     /// 每次最多返回 30 条，支持分页。

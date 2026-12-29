@@ -1,10 +1,10 @@
 use http::Method;
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::models::role_members_response::RoleMembersResponse;
 use super::RolesApi;
 
-impl<C: HttpClient> RolesApi<C> {
+impl RolesApi {
     pub async fn guild_role_members(
         &self,
         guild_id: &str,

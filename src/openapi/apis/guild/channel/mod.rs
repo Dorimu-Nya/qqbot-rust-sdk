@@ -5,12 +5,12 @@ mod channels;
 pub mod models;
 mod post_channel;
 
-pub struct ChannelApi<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct ChannelApi {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> GuildApis<C> {
-    pub fn channel(&self) -> ChannelApi<C> {
+impl GuildApis {
+    pub fn channel(&self) -> ChannelApi {
         ChannelApi {
             client: self.client.clone(),
         }

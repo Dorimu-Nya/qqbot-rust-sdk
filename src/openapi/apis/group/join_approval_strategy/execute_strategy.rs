@@ -1,10 +1,10 @@
 use http::Method;
 use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::JoinApprovalStrategyApi;
 
-impl<C: HttpClient> JoinApprovalStrategyApi<C> {
+impl JoinApprovalStrategyApi {
     /// 执行入群自动审批策略
     ///
     /// 对策略关联的全部群发起全量扫描，命中白名单号码的入群申请自动审批通过。异步执行。

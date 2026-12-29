@@ -1,10 +1,10 @@
 use http::Method;
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::models::role_member_action_request::RoleMemberActionRequest;
 use super::RolesApi;
 
-impl<C: HttpClient> RolesApi<C> {
+impl RolesApi {
     pub async fn member_delete_role(
         &self,
         guild_id: &str,

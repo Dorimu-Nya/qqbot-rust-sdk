@@ -15,12 +15,12 @@ pub mod models;
 mod post_member_blacklist;
 pub mod set_restrict_chat_setting;
 
-pub struct GroupApis<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct GroupApis {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> QQApiClient<C> {
-    pub fn group(&self) -> GroupApis<C> {
+impl QQApiClient {
+    pub fn group(&self) -> GroupApis {
         GroupApis {
             client: self.clone(),
         }

@@ -2,7 +2,7 @@ use http::Method;
 use serde::{Deserialize, Serialize};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 
-use super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::api::ApiRequestError;
 use super::InteractionApis;
 
 #[derive(Debug, Clone, Copy, Serialize_repr, Deserialize_repr)]
@@ -21,7 +21,7 @@ pub struct PutInteractionRequest {
     pub code: InteractionAckCode,
 }
 
-impl<C: HttpClient> InteractionApis<C> {
+impl InteractionApis {
     pub async fn put_interaction(
         &self,
         interaction_id: &str,

@@ -2,12 +2,12 @@ use super::super::api::QQApiClient;
 
 pub mod put_interaction;
 
-pub struct InteractionApis<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct InteractionApis {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> QQApiClient<C> {
-    pub fn interaction(&self) -> InteractionApis<C> {
+impl QQApiClient {
+    pub fn interaction(&self) -> InteractionApis {
         InteractionApis {
             client: self.clone(),
         }

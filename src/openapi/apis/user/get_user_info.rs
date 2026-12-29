@@ -3,7 +3,7 @@ use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
-use super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::api::ApiRequestError;
 use super::UserApis;
 
 /// 用户基本信息
@@ -27,7 +27,7 @@ pub struct UserInfo {
     pub extra: Map<String, Value>,
 }
 
-impl<C: HttpClient> UserApis<C> {
+impl UserApis {
     /// 获取用户基本信息
     ///
     /// 获取指定 OpenID 的用户信息。

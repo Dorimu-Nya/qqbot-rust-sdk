@@ -9,12 +9,12 @@ mod delete_channel_announces;
 mod delete_guild_announces;
 pub mod models;
 
-pub struct AnnouncesApi<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct AnnouncesApi {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> GuildApis<C> {
-    pub fn announces(&self) -> AnnouncesApi<C> {
+impl GuildApis {
+    pub fn announces(&self) -> AnnouncesApi {
         AnnouncesApi {
             client: self.client.clone(),
         }

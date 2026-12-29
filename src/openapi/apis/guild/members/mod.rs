@@ -6,12 +6,12 @@ mod guild_member;
 mod guild_members;
 pub mod models;
 
-pub struct MembersApi<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct MembersApi {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> GuildApis<C> {
-    pub fn members(&self) -> MembersApi<C> {
+impl GuildApis {
+    pub fn members(&self) -> MembersApi {
         MembersApi {
             client: self.client.clone(),
         }

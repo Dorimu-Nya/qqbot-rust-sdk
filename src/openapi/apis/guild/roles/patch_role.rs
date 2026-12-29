@@ -1,11 +1,11 @@
 use http::Method;
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::models::update_role_request::UpdateRoleRequest;
 use super::models::update_role_response::UpdateRoleResponse;
 use super::RolesApi;
 
-impl<C: HttpClient> RolesApi<C> {
+impl RolesApi {
     pub async fn patch_role(
         &self,
         guild_id: &str,

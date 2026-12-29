@@ -1,10 +1,10 @@
 use http::Method;
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::models::panels_response::PanelsResponse;
 use super::PanelApi;
 
-impl<C: HttpClient> PanelApi<C> {
+impl PanelApi {
     pub async fn list_panels(
         &self,
         scope: &str,

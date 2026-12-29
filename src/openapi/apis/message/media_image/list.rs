@@ -2,7 +2,7 @@ use http::Method;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::MediaImageApi;
 
 /// 有效图片素材条目
@@ -50,7 +50,7 @@ pub struct ListMediaImagesResponse {
     pub extra: Map<String, Value>,
 }
 
-impl<C: HttpClient> MediaImageApi<C> {
+impl MediaImageApi {
     /// 查询有效图片列表
     ///
     /// 查询当前机器人的有效图片列表，按上传时间倒序。

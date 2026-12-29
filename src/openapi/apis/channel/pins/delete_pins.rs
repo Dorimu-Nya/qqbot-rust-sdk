@@ -1,9 +1,9 @@
 use http::Method;
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::PinsApi;
 
-impl<C: HttpClient> PinsApi<C> {
+impl PinsApi {
     pub async fn delete_pins(
         &self,
         channel_id: &str,

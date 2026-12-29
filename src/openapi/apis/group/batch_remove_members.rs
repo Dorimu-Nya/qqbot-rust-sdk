@@ -1,10 +1,10 @@
 use http::Method;
 use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 
-use super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::api::ApiRequestError;
 use super::GroupApis;
 
-impl<C: HttpClient> GroupApis<C> {
+impl GroupApis {
     /// 群成员批量移除
     ///
     /// 批量移除群成员，单次最多 20 个，可选择同时加入黑名单。

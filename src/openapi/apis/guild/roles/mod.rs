@@ -10,12 +10,12 @@ mod patch_role;
 mod post_role;
 mod roles;
 
-pub struct RolesApi<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct RolesApi {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> GuildApis<C> {
-    pub fn roles(&self) -> RolesApi<C> {
+impl GuildApis {
+    pub fn roles(&self) -> RolesApi {
         RolesApi {
             client: self.client.clone(),
         }

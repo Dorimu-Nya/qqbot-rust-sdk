@@ -2,7 +2,7 @@ use http::Method;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::MediaImageApi;
 
 /// 完成图片上传请求体
@@ -37,7 +37,7 @@ pub struct CompleteMediaImageResponse {
     pub extra: Map<String, Value>,
 }
 
-impl<C: HttpClient> MediaImageApi<C> {
+impl MediaImageApi {
     /// 完成图片上传
     ///
     /// 完成上传并获取可在 Markdown 消息中引用的 `qqbot-media://` 链接。

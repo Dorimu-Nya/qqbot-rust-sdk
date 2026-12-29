@@ -2,7 +2,7 @@ use http::Method;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::models::strategy_enable::StrategyEnable;
 use super::JoinApprovalStrategyApi;
 
@@ -46,7 +46,7 @@ pub struct CreateJoinApprovalStrategyResponse {
     pub extra: Map<String, Value>,
 }
 
-impl<C: HttpClient> JoinApprovalStrategyApi<C> {
+impl JoinApprovalStrategyApi {
     /// 创建入群自动审批策略
     ///
     /// 创建入群自动审批策略，指定关联群。一个机器人最多 20 个策略。

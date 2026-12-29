@@ -1,11 +1,11 @@
 use http::Method;
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::models::create_panel_request::CreatePanelRequest;
 use super::models::create_panel_response::CreatePanelResponse;
 use super::PanelApi;
 
-impl<C: HttpClient> PanelApi<C> {
+impl PanelApi {
     pub async fn create_panel(
         &self,
         body: &CreatePanelRequest,

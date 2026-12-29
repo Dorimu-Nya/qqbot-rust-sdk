@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 use serde_repr::{Deserialize_repr, Serialize_repr};
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::super::models::message_ext_info::MessageExtInfo;
 use super::super::models::suggest_prompt::SuggestPrompt;
 use super::C2cApi;
@@ -112,7 +112,7 @@ pub struct PostC2cStreamMessageResponse {
     pub extra: Map<String, Value>,
 }
 
-impl<C: HttpClient> C2cApi<C> {
+impl C2cApi {
     /// 流式发送单聊消息
     ///
     /// 流式分批发送单聊消息，每个分片使用相同的 `stream_msg_id`，`index` 从 0 递增。

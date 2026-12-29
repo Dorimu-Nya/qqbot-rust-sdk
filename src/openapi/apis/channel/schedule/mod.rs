@@ -8,13 +8,13 @@ mod list_schedules;
 pub mod models;
 mod modify_schedule;
 
-pub struct ScheduleApi<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct ScheduleApi {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> ChannelApis<C> {
+impl ChannelApis {
     #[deprecated(note = "频道日程相关接口已下线（20261223）")]
-    pub fn schedule(&self) -> ScheduleApi<C> {
+    pub fn schedule(&self) -> ScheduleApi {
         ScheduleApi {
             client: self.client.clone(),
         }

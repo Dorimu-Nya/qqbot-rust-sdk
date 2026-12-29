@@ -1,10 +1,10 @@
 use http::Method;
 use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::GroupApi;
 
-impl<C: HttpClient> GroupApi<C> {
+impl GroupApi {
     pub async fn post_group_message(
         &self,
         group_openid: &str,

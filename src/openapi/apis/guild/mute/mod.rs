@@ -6,12 +6,12 @@ mod member_mute;
 pub mod models;
 mod multi_member_mute;
 
-pub struct MuteApi<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct MuteApi {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> GuildApis<C> {
-    pub fn mute(&self) -> MuteApi<C> {
+impl GuildApis {
+    pub fn mute(&self) -> MuteApi {
         MuteApi {
             client: self.client.clone(),
         }

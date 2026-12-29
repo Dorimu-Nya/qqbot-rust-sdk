@@ -3,12 +3,12 @@ use super::GuildApis;
 
 mod guild;
 
-pub struct GuildApi<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct GuildApi {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> GuildApis<C> {
-    pub fn guild(&self) -> GuildApi<C> {
+impl GuildApis {
+    pub fn guild(&self) -> GuildApi {
         GuildApi {
             client: self.client.clone(),
         }

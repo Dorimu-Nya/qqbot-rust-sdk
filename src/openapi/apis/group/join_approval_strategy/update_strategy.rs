@@ -3,7 +3,7 @@ use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::models::strategy_enable::StrategyEnable;
 use super::JoinApprovalStrategyApi;
 
@@ -68,7 +68,7 @@ pub struct UpdateJoinApprovalStrategyResponse {
     pub extra: Map<String, Value>,
 }
 
-impl<C: HttpClient> JoinApprovalStrategyApi<C> {
+impl JoinApprovalStrategyApi {
     /// 修改入群自动审批策略
     ///
     /// 修改策略的生效状态、失效时间或增删关联群。

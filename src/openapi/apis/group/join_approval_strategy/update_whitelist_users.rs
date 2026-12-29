@@ -3,7 +3,7 @@ use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::JoinApprovalStrategyApi;
 
 /// 白名单号码操作类型
@@ -47,7 +47,7 @@ pub struct UpdateWhitelistUsersResponse {
     pub extra: Map<String, Value>,
 }
 
-impl<C: HttpClient> JoinApprovalStrategyApi<C> {
+impl JoinApprovalStrategyApi {
     /// 修改入群自动审批策略的白名单号码
     ///
     /// 对指定策略批量新增或删除白名单 QQ 号码，单次最多 10000 个，号码上限 10W。

@@ -1,10 +1,10 @@
 use http::Method;
 use percent_encoding::{utf8_percent_encode, NON_ALPHANUMERIC};
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::DirectApi;
 
-impl<C: HttpClient> DirectApi<C> {
+impl DirectApi {
     pub async fn retract_dm_message(
         &self,
         guild_id: &str,

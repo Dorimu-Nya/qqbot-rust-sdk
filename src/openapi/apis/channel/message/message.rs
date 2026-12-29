@@ -1,10 +1,10 @@
 use http::Method;
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::models::message::Message;
 use super::MessageApi;
 
-impl<C: HttpClient> MessageApi<C> {
+impl MessageApi {
     pub async fn message(
         &self,
         channel_id: &str,

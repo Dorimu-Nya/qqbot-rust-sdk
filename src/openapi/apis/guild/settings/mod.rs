@@ -4,12 +4,12 @@ use super::GuildApis;
 mod get_message_setting;
 pub mod models;
 
-pub struct SettingsApi<C> {
-    pub(crate) client: QQApiClient<C>,
+pub struct SettingsApi {
+    pub(crate) client: QQApiClient,
 }
 
-impl<C> GuildApis<C> {
-    pub fn settings(&self) -> SettingsApi<C> {
+impl GuildApis {
+    pub fn settings(&self) -> SettingsApi {
         SettingsApi {
             client: self.client.clone(),
         }

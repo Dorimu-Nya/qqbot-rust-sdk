@@ -1,10 +1,10 @@
 use http::Method;
 
-use super::super::super::super::api::{ApiRequestError, HttpClient};
+use super::super::super::super::api::ApiRequestError;
 use super::models::guild_mute_request::GuildMuteRequest;
 use super::MuteApi;
 
-impl<C: HttpClient> MuteApi<C> {
+impl MuteApi {
     pub async fn member_mute(
         &self,
         guild_id: &str,
