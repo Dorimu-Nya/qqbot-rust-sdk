@@ -1,7 +1,7 @@
 use std::sync::{Arc, RwLock};
 use std::time::{Duration, SystemTime};
 
-use http::header::CONTENT_TYPE;
+use http::header::{AUTHORIZATION, CONTENT_TYPE};
 use http::{Method, Request};
 use serde::de::DeserializeOwned;
 use serde::Serialize;
@@ -62,6 +62,15 @@ impl QQApiClient {
         if need_refresh {
             self.refresh_token().await?;
         }
+        let access_token = self
+            .token
+            .read()
+            .unwrap()
+            .as_ref()
+            .unwrap()
+            .get_token_resp
+            .access_token
+            .clone();
 
         // 构建请求对象
         let mut url = Url::parse(API_BASE_URL)
@@ -76,7 +85,10 @@ impl QQApiClient {
             .transpose()
             .map_err(|err| ApiRequestError::Transport(Box::new(err)))?;
 
-        let mut builder = Request::builder().method(method.clone()).uri(url.as_str());
+        let mut builder = Request::builder()
+            .method(method.clone())
+            .uri(url.as_str())
+            .header(AUTHORIZATION, format!("QQBot {access_token}"));
         if body_bytes.is_some() {
             builder = builder.header(CONTENT_TYPE, "application/json");
         }
@@ -112,8 +124,11 @@ impl QQApiClient {
             Ok(data) => Ok(data),
             // 如果是错误响应且对应的错误码是AccessToken过期，那么执行刷新并重试
             Err(err_body) if err_body.err_code == ACCESS_TOKEN_INVALID_CODE => {
-                self.refresh_token().await?;
-                let mut builder = Request::builder().method(method).uri(url.as_str());
+                let new_token = self.refresh_token().await?;
+                let mut builder = Request::builder()
+                    .method(method)
+                    .uri(url.as_str())
+                    .header(AUTHORIZATION, format!("QQBot {}", new_token.access_token));
                 if body_bytes.is_some() {
                     builder = builder.header(CONTENT_TYPE, "application/json");
                 }
